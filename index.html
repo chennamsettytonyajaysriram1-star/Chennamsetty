@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>Chennamsetty Ajay | Virtual Museum Maker V3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>CHENNAMSETTY AJAY<small>VIRTUAL MUSEUM MAKER · V3</small></span></a>
+    <div class="top-actions"><span class="live-dot">● SYSTEM READY</span><button class="outline-btn" id="openLibrary">My Museums</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="entrance">
+      <div class="hero-grid"></div><div class="hero-orb"></div>
+      <div class="hero-content">
+        <p class="eyebrow">YOUR STORY. YOUR WORLD.</p>
+        <h1>Step Into<br><span>Your Own</span><br>Universe.</h1>
+        <p class="hero-copy">Create immersive 3D museums, preserve memories and invite the world to explore.</p>
+        <div class="hero-buttons"><button class="primary-btn" id="enterStudio">ENTER THE MUSEUM <span>↗</span></button><button class="text-btn" id="exploreDemo">Explore experience ↓</button></div>
+        <div class="hero-stats"><div><b>3D</b><small>WORLDS</small></div><div><b>∞</b><small>MEMORIES</small></div><div><b>01</b><small>CREATOR</small></div></div>
+      </div>
+      <div class="entrance-art" aria-label="Futuristic museum entrance illustration">
+        <div class="moon"></div><div class="arch arch-back"></div><div class="arch arch-front"></div>
+        <div class="door-glow"></div><div class="door"><span>VIRTUAL<br>MUSEUM</span></div>
+        <div class="stairs"><i></i><i></i><i></i><i></i></div>
+        <div class="floor-line"></div><div class="floating-label">PORTAL 01 <span>● ONLINE</span></div>
+      </div>
+      <div class="scroll-note">SCROLL TO CREATE <span>↓</span></div>
+    </section>
+
+    <section class="studio section" id="studio">
+      <div class="section-heading"><div><p class="eyebrow">CREATOR WORKSPACE</p><h2>Build your <span>museum.</span></h2></div><p class="muted">A simple control room for creating a world worth remembering.</p></div>
+      <div class="workspace">
+        <aside class="side-panel">
+          <div class="panel-title">PROJECT SETUP <span>01 / 04</span></div>
+          <label>Museum name<input id="museumName" maxlength="42" value="My Memory Museum" placeholder="Enter museum name"></label>
+          <label>Welcome message<textarea id="welcomeText" rows="3" maxlength="160">Welcome to my world. Every room holds a memory.</textarea></label>
+          <label>Theme<select id="themeSelect"><option value="midnight">Midnight Blue</option><option value="royal">Royal Gold</option><option value="emerald">Emerald Dream</option></select></label>
+          <label>Add photos<input id="photoInput" type="file" accept="image/*" multiple></label>
+          <p class="hint">Images stay in this browser on this device. Use a few smaller images for smoother performance.</p>
+          <button class="primary-btn full" id="saveMuseum">SAVE MUSEUM</button>
+          <button class="outline-btn full" id="resetMuseum">RESET EDITOR</button>
+        </aside>
+        <div class="preview-panel">
+          <div class="preview-top"><div><span class="live-dot">● LIVE PREVIEW</span><h3 id="previewTitle">My Memory Museum</h3></div><div class="view-tabs"><button class="active" data-view="gallery">Gallery</button><button data-view="3d">3D World</button></div></div>
+          <div class="gallery-view" id="galleryView">
+            <div class="welcome-card"><span class="eyebrow">WELCOME, EXPLORER</span><h2 id="previewWelcome">Welcome to my world. Every room holds a memory.</h2><p>Your museum is taking shape.</p></div>
+            <div class="photo-grid" id="photoGrid"><div class="empty-photo"><span>＋</span><b>Your memories appear here</b><small>Upload photos from the project setup panel.</small></div></div>
+            <div class="room-row"><div><small>ROOM 01</small><b>Memory Gallery</b></div><div><small>ROOM 02</small><b>Story Hall</b></div><div><small>ROOM 03</small><b>Surprise Room</b></div></div>
+          </div>
+          <div class="world-view hidden" id="worldView">
+            <a-scene embedded vr-mode-ui="enabled: false" renderer="colorManagement: true; antialias: true" background="color: #080b18">
+              <a-sky color="#080b18"></a-sky>
+              <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+              <a-entity light="type: point; intensity: 1.8; color: #6d8cff" position="0 3 -3"></a-entity>
+              <a-plane rotation="-90 0 0" width="14" height="14" color="#121a31" position="0 0 0"></a-plane>
+              <a-box position="0 2 -5" width="10" height="4" depth="0.25" color="#182447"></a-box>
+              <a-box position="-3 1.5 -4.82" width="1.5" height="2.5" depth="0.12" color="#9b7bff"></a-box>
+              <a-box position="0 1.5 -4.82" width="1.5" height="2.5" depth="0.12" color="#4d9dff"></a-box>
+              <a-box position="3 1.5 -4.82" width="1.5" height="2.5" depth="0.12" color="#d5b56c"></a-box>
+              <a-text value="MEMORY GALLERY" align="center" color="#ffffff" width="7" position="0 3.5 -4.7"></a-text>
+              <a-entity camera look-controls wasd-controls position="0 1.6 2"><a-cursor color="#d8c7ff"></a-cursor></a-entity>
+            </a-scene>
+            <div class="world-tip">Use mouse / touch to look around · WASD to move on desktop</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section">
+      <p class="eyebrow">BUILT FOR CREATIVITY</p><h2>More than a <span>gallery.</span></h2>
+      <div class="feature-grid">
+        <article><b>01</b><div class="feature-icon">◇</div><h3>Immersive 3D</h3><p>Explore a virtual space with a first-person camera and interactive environment.</p></article>
+        <article><b>02</b><div class="feature-icon">▧</div><h3>Memory Rooms</h3><p>Organise photos and stories into themed spaces and memorable moments.</p></article>
+        <article><b>03</b><div class="feature-icon">⌁</div><h3>QR Invitations</h3><p>Create a QR code for the museum link and share it with visitors.</p></article>
+      </div>
+    </section>
+
+    <section class="share-section section" id="share">
+      <div><p class="eyebrow">INVITE YOUR EXPLORERS</p><h2>Share the <span>experience.</span></h2><p class="muted">Save your museum, then create a QR code for its current page link.</p><div class="share-controls"><input id="shareUrl" placeholder="Museum URL" aria-label="Museum URL"><button class="primary-btn" id="makeQr">GENERATE QR</button></div></div>
+      <div class="qr-card"><div id="qrcode"><span>QR</span></div><small>YOUR MUSEUM LINK</small><button class="outline-btn" id="copyLink">COPY LINK</button></div>
+    </section>
+  </main>
+  <footer><span>© 2026 CHENNAMSETTY AJAY</span><span>MADE TO PRESERVE MEMORIES ✦</span></footer>
+
+  <dialog id="libraryDialog"><div class="dialog-head"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Saved museums</h2></div><button class="close-btn" id="closeLibrary">✕</button></div><div id="savedList" class="saved-list"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
